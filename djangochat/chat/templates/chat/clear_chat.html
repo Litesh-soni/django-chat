@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Chat - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2AABEE;
+            --danger-color: #dc3545;
+            --danger-dark: #c82333;
+            --success-color: #4fae4e;
+            --bg-light: #f4f7f9;
+            --bg-white: #ffffff;
+            --text-primary: #222;
+            --text-secondary: #666;
+            --text-muted: #999;
+            --border-color: #e1e6eb;
+            --border-danger: #f5c6cb;
+            --bg-danger-light: #f8d7da;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .container {
+            background: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            padding: 2rem;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            background: #fee;
+            border: 2px solid var(--danger-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--danger-color);
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .warning-alert {
+            background: var(--bg-danger-light);
+            border: 1px solid var(--border-danger);
+            border-left: 4px solid var(--danger-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .alert-icon {
+            color: var(--danger-color);
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            color: var(--danger-color);
+            margin-bottom: 0.4rem;
+        }
+
+        .alert-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .required {
+            color: var(--danger-color);
+            margin-left: 0.2rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--danger-color);
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            padding: 0.4rem;
+        }
+
+        .toggle-password:hover {
+            color: var(--text-primary);
+        }
+
+        .security-info {
+            background: #f0f8ff;
+            border: 1px solid #d0e8ff;
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .security-icon {
+            color: var(--danger-color);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .alerts {
+            margin-bottom: 1rem;
+        }
+
+        .alert {
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .alert-message {
+            flex: 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: inherit;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-cancel {
+            background: var(--bg-light);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-cancel:hover:not(:disabled) {
+            background: #e6eaed;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: var(--danger-dark);
+            box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn.loading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+            color: var(--primary-dark);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-icon">⚠️</div>
+            <h1>Clear Chat</h1>
+        </div>
+
+        <!-- Warning Alert -->
+        <div class="warning-alert">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+                <div class="alert-title">This action cannot be undone</div>
+                <p class="alert-text">
+                    All messages in this chat will be permanently deleted.
+                    This includes messages and attachments.
+                </p>
+            </div>
+        </div>
+
+        <!-- Alerts Container -->
+        <div class="alerts" id="alerts-container"></div>
+
+        <!-- Form -->
+        <form id="clear-chat-form" method="POST" action="/clear_chat/delete/">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    Admin Password
+                    <span class="required">*</span>
+                </label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-input"
+                        placeholder="Enter admin password"
+                        required
+                        autocomplete="off"
+                        autofocus
+                    >
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="toggle-password"
+                        title="Show/Hide password"
+                    >
+                        👁️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Security Info -->
+            <div class="security-info">
+                <span class="security-icon">🛡️</span>
+                <span>This action is logged for security purposes.</span>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <a href="/chat/" class="btn btn-cancel">
+                    Cancel
+                </a>
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                    id="btn-clear"
+                >
+                    🗑️ Clear Chat
+                </button>
+            </div>
+        </form>
+
+        <a href="/chat/" class="back-link">← Back to chat</a>
+    </div>
+
+    <script>
+        const STATE = {
+            isSubmitting: false,
+            passwordVisible: false
+        };
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        function showAlert(message, type = 'danger') {
+            const container = document.getElementById('alerts-container');
+            const alertEl = document.createElement('div');
+            alertEl.className = `alert alert-${type}`;
+
+            const icon = type === 'success' ? '✓' : '✕';
+            alertEl.innerHTML = `
+                <div class="alert-message">
+                    <strong>${icon}</strong> ${message}
+                </div>
+            `;
+
+            container.appendChild(alertEl);
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    window.location.href = '/chat/';
+                }, 2000);
+            }
+        }
+
+        function clearAlerts() {
+            document.getElementById('alerts-container').innerHTML = '';
+        }
+
+        function setSubmitting(submitting) {
+            STATE.isSubmitting = submitting;
+            const submitBtn = document.getElementById('btn-clear');
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.getElementById('toggle-password');
+
+            submitBtn.disabled = submitting;
+            passwordInput.disabled = submitting;
+            toggleBtn.disabled = submitting;
+
+            if (submitting) {
+                submitBtn.classList.add('loading');
+                submitBtn.innerHTML = '';
+            } else {
+                submitBtn.classList.remove('loading');
+                submitBtn.innerHTML = '🗑️ Clear Chat';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('clear-chat-form');
+            const passwordInput = document.getElementById('password');
+            const togglePasswordBtn = document.getElementById('toggle-password');
+
+            // Toggle password visibility
+            togglePasswordBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                STATE.passwordVisible = !STATE.passwordVisible;
+                passwordInput.type = STATE.passwordVisible ? 'text' : 'password';
+                togglePasswordBtn.textContent = STATE.passwordVisible ? '🙈' : '👁️';
+            });
+
+            // Form submission
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                if (STATE.isSubmitting) {
+                    return;
+                }
+
+                const password = passwordInput.value.trim();
+
+                if (!password) {
+                    clearAlerts();
+                    showAlert('Please enter password', 'danger');
+                    passwordInput.focus();
+                    return;
+                }
+
+                // Final confirmation
+                if (!confirm('⚠️ Are you absolutely sure? All messages will be permanently deleted!')) {
+                    return;
+                }
+
+                setSubmitting(true);
+                clearAlerts();
+
+                try {
+                    const formData = new FormData(form);
+                    const response = await fetch('/clear_chat/delete/', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': getCookie('csrftoken')
+                        },
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.status === 'success') {
+                        showAlert('✓ All chat messages cleared successfully!', 'success');
+                    } else {
+                        showAlert(data.message || 'Error clearing chat', 'danger');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showAlert('Failed to clear chat. Please try again.', 'danger');
+                } finally {
+                    setSubmitting(false);
+                    passwordInput.focus();
+                }
+            });
+
+            // Focus password input on load
+            passwordInput.focus();
+        });
+    </script>
+</body>
+</html>
